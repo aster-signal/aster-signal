@@ -1,2014 +1,516 @@
 <!DOCTYPE html>
-<html lang="km" data-theme="dark">
+<html lang="km" data-theme="auto">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ASTER SIGNAL</title>
-
-  <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Cpath d='M32 10L50 48H41L32 28L23 48H14L32 10Z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='43' r='4.5' fill='%2334d399'/%3E%3C/svg%3E" />
-
-  <!-- PWA App Icon for iPhone (Apple Touch Icon) -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%23090e1a'/%3E%3Crect x='14' y='14' width='152' height='152' rx='32' fill='none' stroke='url(%23g)' stroke-width='4' opacity='0.6'/%3E%3Cpath d='M90 32L140 136H116L90 80L64 136H40L90 32Z' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='124' r='12' fill='%2334d399'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0b1020" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ASTER SIGNAL" />
-  <meta name="theme-color" content="#090e1a" />
-
-  <!-- Google Fonts: Noto Sans Khmer, Inter, Noto Sans SC -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Cpath d='M32 10L50 48H39L32 32L25 48H14L32 10Z' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1020'/%3E%3Cpath d='M90 28L142 136H112L90 88L68 136H38L90 28Z' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* =====================================================================
-       DESIGN TOKENS — LIQUID GLASS (Dark & Light Themes)
-       ===================================================================== */
     :root {
-      --font-sans: 'Inter', 'Noto Sans Khmer', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
-      --radius-sm: 10px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --radius-xl: 26px;
-      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-
-      /* Dark Theme (Default) */
-      --bg-base: #070b14;
-      --bg-mesh-1: rgba(56, 189, 248, 0.16);
-      --bg-mesh-2: rgba(99, 102, 241, 0.18);
-      --bg-mesh-3: rgba(16, 185, 129, 0.11);
-      --glass-bg: rgba(15, 23, 42, 0.56);
-      --glass-bg-strong: rgba(15, 23, 42, 0.78);
-      --glass-bg-soft: rgba(30, 41, 59, 0.38);
-      --glass-border: rgba(255, 255, 255, 0.11);
-      --glass-border-strong: rgba(255, 255, 255, 0.19);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      --shadow-glass: 0 18px 42px -12px rgba(0, 0, 0, 0.55);
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
+      --bg: #070b14;
+      --surface: rgba(18, 26, 46, 0.72);
+      --surface-2: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f3f6ff;
+      --muted: #9fb0d0;
       --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --accent-grad: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
-      --success: #34d399;
-      --success-bg: rgba(16, 185, 129, 0.14);
-      --danger: #fb7185;
-      --danger-bg: rgba(244, 63, 94, 0.14);
-      --warning: #fbbf24;
-      --warning-bg: rgba(245, 158, 11, 0.14);
-      --input-bg: rgba(9, 14, 26, 0.62);
-      --header-h: 64px;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --blur: blur(20px);
     }
-
-    html[data-theme="light"] {
-      --bg-base: #eef2f9;
-      --bg-mesh-1: rgba(56, 189, 248, 0.24);
-      --bg-mesh-2: rgba(99, 102, 241, 0.18);
-      --bg-mesh-3: rgba(16, 185, 129, 0.14);
-      --glass-bg: rgba(255, 255, 255, 0.68);
-      --glass-bg-strong: rgba(255, 255, 255, 0.88);
-      --glass-bg-soft: rgba(255, 255, 255, 0.45);
-      --glass-border: rgba(15, 23, 42, 0.09);
-      --glass-border-strong: rgba(15, 23, 42, 0.16);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      --shadow-glass: 0 16px 38px -12px rgba(15, 23, 42, 0.12);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
+    [data-theme="light"] {
+      --bg: #eef3fb;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-2: rgba(15, 23, 42, 0.05);
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
       --accent: #0284c7;
-      --accent-2: #4f46e5;
-      --accent-grad: linear-gradient(135deg, #0ea5e9 0%, #4f46e5 100%);
-      --success: #059669;
-      --success-bg: rgba(16, 185, 129, 0.13);
-      --danger: #e11d48;
-      --danger-bg: rgba(244, 63, 94, 0.11);
-      --warning: #d97706;
-      --warning-bg: rgba(245, 158, 11, 0.13);
-      --input-bg: rgba(255, 255, 255, 0.82);
+      --accent-2: #16a34a;
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
+    * { box-sizing: border-box; }
+    body {
       margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      min-height: 100%;
-      font-family: var(--font-sans);
-      background: var(--bg-base);
-      color: var(--text-primary);
-      line-height: 1.5;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Ambient Liquid Glass Mesh Background */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -2;
+      font-family: "Noto Sans Khmer", "Noto Sans SC", "Inter", sans-serif;
       background:
-        radial-gradient(circle at 15% 18%, var(--bg-mesh-1), transparent 42%),
-        radial-gradient(circle at 84% 22%, var(--bg-mesh-2), transparent 40%),
-        radial-gradient(circle at 50% 88%, var(--bg-mesh-3), transparent 45%);
-      pointer-events: none;
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(34, 197, 94, 0.14), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
     }
-
-    /* Glass Surface Utility */
     .glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-highlight), var(--shadow-glass);
-      border-radius: var(--radius-lg);
+      background: var(--surface);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
     }
-    .glass-soft {
-      background: var(--glass-bg-soft);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-md);
+    #splash {
+      position: fixed; inset: 0; z-index: 999;
+      display: grid; place-items: center;
+      background: var(--bg);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
-
-    /* =====================================================================
-       LOADING SPLASH SCREEN
-       ===================================================================== */
-    #splash-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      background: var(--bg-base);
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+    #splash.hide { opacity: 0; visibility: hidden; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
     }
-    #splash-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .splash-ring {
-      position: relative;
-      width: 92px;
-      height: 92px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 26px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border-strong);
-      box-shadow: 0 0 40px rgba(56, 189, 248, 0.25);
-    }
-    .splash-ring::after {
-      content: "";
-      position: absolute;
-      inset: -8px;
-      border-radius: 32px;
-      border: 2px solid transparent;
-      border-top-color: var(--accent);
-      border-right-color: var(--accent-2);
-      animation: spin 1.15s linear infinite;
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    .splash-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      background: var(--accent-grad);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    /* =====================================================================
-       HEADER
-       ===================================================================== */
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      height: var(--header-h);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 18px;
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
-      border-bottom: 1px solid var(--glass-border);
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text-primary);
-      cursor: pointer;
-    }
-    .brand-name {
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-    }
-    .brand-badge {
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--success-bg);
-      color: var(--success);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.4px; }
     .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); display: grid; place-items: center; cursor: pointer;
       position: relative;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg-soft);
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: var(--transition);
     }
-    .icon-btn:hover {
-      border-color: var(--glass-border-strong);
-      background: var(--glass-bg);
-      transform: translateY(-1px);
+    .dot {
+      position: absolute; top: 8px; right: 8px; width: 8px; height: 8px;
+      border-radius: 999px; background: var(--accent-2);
     }
-    .notif-dot {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 0 2px var(--bg-base);
-    }
-
-    /* =====================================================================
-       RIGHT-SIDE SLIDER DRAWER MENU
-       ===================================================================== */
     .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(2, 6, 23, 0.52);
-      backdrop-filter: blur(4px);
-      opacity: 0;
-      visibility: hidden;
-      transition: var(--transition);
-    }
-    .drawer-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-    }
-    .right-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: min(320px, 86vw);
-      z-index: 100;
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(26px) saturate(160%);
-      -webkit-backdrop-filter: blur(26px) saturate(160%);
-      border-left: 1px solid var(--glass-border-strong);
-      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.35);
-      display: flex;
-      flex-direction: column;
-      transform: translateX(100%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .right-drawer.open {
-      transform: translateX(0);
-    }
-    .drawer-header {
-      height: var(--header-h);
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--glass-border);
-    }
-    .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .drawer-section-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      padding: 10px 10px 4px;
-    }
-    .nav-item {
-      width: 100%;
-      height: 42px;
-      padding: 0 12px;
-      border-radius: 11px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      cursor: pointer;
-      transition: var(--transition);
-      text-align: left;
-    }
-    .nav-item:hover {
-      background: var(--glass-bg-soft);
-      color: var(--text-primary);
-    }
-    .nav-item.active {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.28);
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .lang-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding: 6px 4px;
-    }
-    .lang-btn {
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg-soft);
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    .lang-btn.active {
-      background: var(--accent-grad);
-      color: #fff;
-      border-color: transparent;
-    }
-    .drawer-footer {
-      padding: 12px;
-      border-top: 1px solid var(--glass-border);
-    }
-
-    /* =====================================================================
-       MAIN LAYOUT & PAGES
-       ===================================================================== */
-    .main-container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 20px 16px 44px;
-    }
-    .page-view {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.45);
       display: none;
-      animation: fadeSlide 0.24s ease;
     }
-    .page-view.active {
-      display: block;
+    .drawer-backdrop.open { display: block; }
+    aside.drawer {
+      position: fixed; top: 0; right: -320px; bottom: 0; width: 300px; z-index: 70;
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+      transition: right 0.25s ease; overflow-y: auto;
     }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    aside.drawer.open { right: 0; }
+    .nav-btn {
+      width: 100%; text-align: left; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid transparent; background: transparent; color: var(--text);
+      font: inherit; display: flex; align-items: center; gap: 10px; cursor: pointer;
     }
-
-    /* Centered Auth Pages (Login & Create Owner) */
-    .auth-center-wrap {
-      min-height: calc(100vh - var(--header-h) - 64px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 0;
+    .nav-btn.active, .nav-btn:hover { background: var(--surface-2); border-color: var(--border); }
+    main { max-width: 1040px; margin: 0 auto; padding: 20px 16px 64px; }
+    .auth-wrap {
+      min-height: calc(100dvh - 110px);
+      display: grid; place-items: center;
     }
-    .auth-card {
-      width: 100%;
-      max-width: 430px;
-      padding: 28px 24px;
+    .card { border-radius: 20px; padding: 20px; }
+    .auth-card { width: 100%; max-width: 420px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 16px; }
+    .tab {
+      padding: 9px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font: inherit; font-size: 13px; cursor: pointer;
     }
-    .auth-logo-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding: 4px;
-      border-radius: 12px;
-      background: var(--input-bg);
-      border: 1px solid var(--glass-border);
-      margin-bottom: 18px;
-    }
-    .auth-tabs.cols-2 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .auth-tab {
-      height: 36px;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    .auth-tab.active {
-      background: var(--accent-grad);
-      color: #fff;
-    }
-
-    /* Uniform Compact Forms & Controls */
-    .form-group {
-      margin-bottom: 13px;
-    }
-    .form-label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 5px;
-    }
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .input, .select {
-      width: 100%;
-      height: 42px;
-      padding: 0 13px;
-      border-radius: 11px;
-      border: 1px solid var(--glass-border);
-      background: var(--input-bg);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.88rem;
-      outline: none;
-      transition: var(--transition);
-    }
-    .input:focus, .select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
-    }
-    .input.has-toggle {
-      padding-right: 42px;
-    }
-    .pwd-toggle {
-      position: absolute;
-      right: 6px;
-      width: 32px;
-      height: 32px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .pwd-toggle:hover {
-      color: var(--text-primary);
+    .tab.active { background: var(--accent); color: #05101b; font-weight: 700; border-color: transparent; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 6px; }
+    input, select {
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit;
     }
     .btn {
-      height: 42px;
-      padding: 0 16px;
-      border-radius: 11px;
-      border: 1px solid transparent;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: var(--transition);
+      width: 100%; margin-top: 14px; padding: 12px; border-radius: 12px; border: 0;
+      background: var(--accent); color: #05101b; font: inherit; font-weight: 700; cursor: pointer;
     }
-    .btn-full { width: 100%; }
-    .btn-primary {
-      background: var(--accent-grad);
-      color: #fff;
-      box-shadow: 0 8px 20px -6px rgba(56, 189, 248, 0.45);
-    }
-    .btn-primary:hover {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
-    }
-    .btn-glass {
-      background: var(--glass-bg-soft);
-      border-color: var(--glass-border);
-      color: var(--text-primary);
-    }
-    .btn-glass:hover {
-      border-color: var(--glass-border-strong);
-      background: var(--glass-bg);
-    }
-    .btn-danger {
-      background: var(--danger-bg);
-      border-color: rgba(244, 63, 94, 0.3);
-      color: var(--danger);
-    }
-    .btn-sm {
-      height: 34px;
-      padding: 0 12px;
-      font-size: 0.78rem;
-      border-radius: 9px;
-    }
-
-    /* Typography & Layout Helpers */
-    .page-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .page-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-    .page-sub {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    @media (max-width: 900px) {
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .grid-3 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 640px) {
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-    }
-
-    .card-pad { padding: 18px; }
-    .kpi-label { font-size: 0.75rem; color: var(--text-secondary); font-weight: 600; }
-    .kpi-val { font-size: 1.45rem; font-weight: 800; margin-top: 4px; }
-    .kpi-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
-
-    /* Pills & Badges */
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-    .pill-buy { background: var(--success-bg); color: var(--success); }
-    .pill-sell { background: var(--danger-bg); color: var(--danger); }
-    .pill-warn { background: var(--warning-bg); color: var(--warning); }
-    .pill-info { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
-
-    /* Ticker Strip */
-    .ticker-strip {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-    }
-    .ticker-item {
-      flex: 1;
-      min-width: 150px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Compact Table */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.83rem;
-    }
-    th, td {
-      padding: 11px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--glass-border);
-      white-space: nowrap;
-    }
-    th {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-    tr:last-child td { border-bottom: none; }
-
-    /* Hero */
-    .hero-card {
-      padding: 32px 24px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-    .hero-title {
-      font-size: clamp(1.7rem, 4vw, 2.55rem);
-      font-weight: 800;
-      line-height: 1.18;
-      margin: 12px 0 10px;
-    }
-    .grad-text {
-      background: var(--accent-grad);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    /* Disclaimer Banner */
-    .disclaimer {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 13px 15px;
-      border-radius: 13px;
-      background: var(--warning-bg);
-      border: 1px solid rgba(245, 158, 11, 0.28);
-      color: var(--warning);
-      font-size: 0.82rem;
-      margin-top: 14px;
-    }
-
-    /* Signal Card */
-    .signal-levels {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 12px 0;
-    }
-    .level-box {
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--input-bg);
-      border: 1px solid var(--glass-border);
-    }
-    .level-box span {
-      display: block;
-      font-size: 0.68rem;
-      color: var(--text-muted);
-    }
-    .level-box strong {
-      font-size: 0.85rem;
-    }
-
-    /* Theme & Toggle Switch */
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .theme-opt {
-      padding: 14px 10px;
-      border-radius: 13px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg-soft);
-      color: var(--text-secondary);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      transition: var(--transition);
-    }
-    .theme-opt.active {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-    }
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--glass-border);
-      gap: 12px;
-    }
-    .setting-row:last-child { border-bottom: none; }
-    .switch {
-      position: relative;
-      width: 44px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      background: var(--glass-bg-soft);
-      border: 1px solid var(--glass-border-strong);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    .slider::before {
-      content: "";
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      left: 2px;
-      top: 2px;
-      border-radius: 50%;
-      background: var(--text-secondary);
-      transition: var(--transition);
-    }
-    .switch input:checked + .slider {
-      background: var(--accent-grad);
-      border-color: transparent;
-    }
-    .switch input:checked + .slider::before {
-      transform: translateX(20px);
-      background: #fff;
-    }
-
-    /* Toast Notification */
-    #toast-container {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 200;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-    }
-    .toast {
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border-strong);
-      box-shadow: var(--shadow-glass);
-      color: var(--text-primary);
-      font-size: 0.83rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      animation: fadeSlide 0.2s ease;
-    }
+    .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .kpi { font-size: 26px; font-weight: 700; margin-top: 6px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--border); }
+    .buy { color: var(--accent-2); }
+    .sell { color: var(--danger); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    .msg { margin-top: 10px; font-size: 13px; color: var(--accent); min-height: 18px; }
     .hidden { display: none !important; }
-    .mt-2 { margin-top: 8px; }
-    .mt-3 { margin-top: 12px; }
-    .mt-4 { margin-top: 16px; }
-    .mb-3 { margin-bottom: 12px; }
-    .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .justify-between { justify-content: space-between; }
-    .text-muted { color: var(--text-secondary); font-size: 0.82rem; }
   </style>
 </head>
 <body>
-
-  <!-- LOADING SPLASH SCREEN -->
-  <div id="splash-screen">
-    <div class="splash-ring">
-      <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
-        <defs>
-          <linearGradient id="splashGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#38bdf8" />
-            <stop offset="1" stop-color="#818cf8" />
-          </linearGradient>
-        </defs>
-        <path d="M32 8L52 50H42L32 28L22 50H12L32 8Z" fill="url(#splashGrad)" />
-        <circle cx="32" cy="44" r="5" fill="#34d399" />
+  <div id="splash">
+    <div style="text-align:center">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <rect width="64" height="64" rx="18" fill="#0f172a"/>
+        <path d="M32 11L49 47H39L32 32L25 47H15L32 11Z" fill="#38bdf8"/>
       </svg>
+      <div style="margin-top:12px;font-weight:700;letter-spacing:1px">ASTER SIGNAL</div>
     </div>
-    <div class="splash-title">ASTER SIGNAL</div>
   </div>
 
-  <!-- HEADER -->
-  <header class="app-header">
-    <div class="brand" onclick="navigate('landing')">
-      <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
-        <defs>
-          <linearGradient id="hdrGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#38bdf8" />
-            <stop offset="1" stop-color="#818cf8" />
-          </linearGradient>
-        </defs>
-        <rect width="64" height="64" rx="16" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.35)" stroke-width="2" />
-        <path d="M32 12L49 48H40L32 30L24 48H15L32 12Z" fill="url(#hdrGrad)" />
-        <circle cx="32" cy="43" r="4.5" fill="#34d399" />
+  <header class="glass">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+        <rect width="64" height="64" rx="16" fill="#0f172a"/>
+        <path d="M32 11L49 47H39L32 32L25 47H15L32 11Z" fill="#38bdf8"/>
       </svg>
-      <span class="brand-name">ASTER SIGNAL</span>
-      <span class="brand-badge">LIVE</span>
+      <span>ASTER SIGNAL</span>
     </div>
-
-    <div class="header-actions">
-      <!-- Notification Icon Badge -->
-      <button class="icon-btn" id="notif-btn" aria-label="Notifications" onclick="showToast(t('notif_toast'))">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+    <div style="display:flex;gap:8px">
+      <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+        <span class="dot"></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
         </svg>
-        <span class="notif-dot"></span>
       </button>
-
-      <!-- Right-Side Drawer Menu Trigger -->
-      <button class="icon-btn" id="menu-open-btn" aria-label="Open Menu" onclick="toggleDrawer(true)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="9" y1="18" x2="21" y2="18"></line>
+      <button class="icon-btn" id="menuBtn" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
         </svg>
       </button>
     </div>
   </header>
 
-  <!-- RIGHT-SIDE SLIDER DRAWER MENU -->
-  <div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
-  <aside class="right-drawer" id="right-drawer" aria-label="Navigation Drawer">
-    <div class="drawer-header">
-      <div class="flex-row">
-        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-          <path d="M32 10L50 48H41L32 28L23 48H14L32 10Z" fill="#38bdf8" />
-          <circle cx="32" cy="43" r="4.5" fill="#34d399" />
-        </svg>
-        <strong style="font-size:0.9rem; letter-spacing:0.06em;">ASTER SIGNAL</strong>
-      </div>
-      <button class="icon-btn" style="width:34px;height:34px;" onclick="toggleDrawer(false)" aria-label="Close Menu">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="drawer glass" id="drawer">
+    <div class="row">
+      <strong>Menu</strong>
+      <button class="icon-btn" id="closeDrawer" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
         </svg>
       </button>
     </div>
 
-    <div class="drawer-body">
-      <div class="drawer-section-label" data-i18n="menu_nav">Navigation</div>
-      <button class="nav-item" data-page="landing" onclick="navigate('landing')">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-        <span data-i18n="nav_landing">Landing</span>
-      </button>
-      <button class="nav-item" data-page="dashboard" onclick="navigate('dashboard')">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-        <span data-i18n="nav_dashboard">Dashboard</span>
-      </button>
-      <button class="nav-item" data-page="signals" onclick="navigate('signals')">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span data-i18n="nav_signals">Live Signals</span>
-      </button>
-      <button class="nav-item" data-page="history" onclick="navigate('history')">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
-        <span data-i18n="nav_history">Signal History & Win Rate</span>
-      </button>
-      <button class="nav-item" data-page="calculator" onclick="navigate('calculator')">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="18"/></svg>
-        <span data-i18n="nav_calc">Risk Calculator</span>
-      </button>
-      <button class="nav-item" data-page="pricing" onclick="navigate('pricing')">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-        <span data-i18n="nav_pricing">Pricing</span>
-      </button>
+    <label for="langSelect">Language / ភាសា / 语言</label>
+    <select id="langSelect">
+      <option value="km">ខ្មែរ (Khmer)</option>
+      <option value="en">English</option>
+      <option value="zh">中文 (Chinese)</option>
+    </select>
 
-      <div class="drawer-section-label" data-i18n="menu_account">Account & System</div>
-      <button class="nav-item" data-page="settings" onclick="navigate('settings')">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span data-i18n="nav_settings">Settings</span>
-      </button>
-      <button class="nav-item" data-page="admin" onclick="navigate('admin')">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span data-i18n="nav_admin">Admin Panel</span>
-      </button>
-      <button class="nav-item" data-page="login" onclick="navigate('login')">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-        <span data-i18n="nav_login">Login</span>
-      </button>
-      <button class="nav-item" data-page="create-owner" onclick="navigate('create-owner')">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-        <span data-i18n="nav_create_owner">Create Owner</span>
-      </button>
-
-      <!-- Language Switcher Inside Right-Side Slider Menu -->
-      <div class="drawer-section-label" data-i18n="menu_language">Language</div>
-      <div class="lang-grid">
-        <button class="lang-btn" data-lang="km" onclick="setLanguage('km')">ខ្មែរ</button>
-        <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
-        <button class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">中文</button>
-      </div>
-    </div>
-
-    <div class="drawer-footer">
-      <div id="drawer-user-info" class="text-muted mb-3" style="font-size:0.78rem;"></div>
-      <button id="drawer-logout-btn" class="btn btn-danger btn-full btn-sm hidden" onclick="logout()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        <span data-i18n="logout">Logout</span>
-      </button>
-    </div>
+    <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+    <button class="nav-btn" data-page="signals">Live Signals</button>
+    <button class="nav-btn" data-page="history">History &amp; Win Rate</button>
+    <button class="nav-btn" data-page="calculator">Risk Calculator</button>
+    <button class="nav-btn" data-page="pricing">Pricing</button>
+    <button class="nav-btn" data-page="admin">Admin Panel</button>
+    <button class="nav-btn" data-page="settings">Settings</button>
+    <button class="nav-btn" data-page="auth">Login / Owner</button>
+    <button class="btn secondary" id="logoutBtn" style="margin-top:auto">Logout</button>
   </aside>
 
-  <!-- MAIN CONTENT -->
-  <main class="main-container">
-
-    <!-- 1. LANDING PAGE -->
-    <section id="page-landing" class="page-view active">
-      <div class="glass hero-card">
-        <span class="pill pill-info" data-i18n="hero_badge">Cloudflare Edge + AI Synthesis</span>
-        <h1 class="hero-title"><span class="grad-text">ASTER SIGNAL</span><br><span data-i18n="hero_title">Quantitative Trading Intelligence</span></h1>
-        <p class="page-sub" style="max-width:680px; margin:0 auto;" data-i18n="hero_desc">
-          Automated multi-timeframe analysis across XAUUSD, BTCUSD, NAS100, OIL, and Forex powered by Cloudflare Pages, Workers, D1, KV, Durable Objects, and Cron Triggers (5–15m).
-        </p>
-        <div class="hero-actions">
-          <button class="btn btn-primary" onclick="navigate('dashboard')" data-i18n="btn_open_dashboard">Open Dashboard</button>
-          <button class="btn btn-glass" onclick="navigate('login')" data-i18n="nav_login">Login</button>
-          <button class="btn btn-glass" onclick="navigate('create-owner')" data-i18n="nav_create_owner">Create Owner</button>
+  <main>
+    <!-- Centered Auth Page -->
+    <section id="page-auth" class="auth-wrap">
+      <div class="card glass auth-card">
+        <h2 id="authTitle" style="margin:0 0 6px;text-align:center">ASTER SIGNAL</h2>
+        <p class="muted" style="text-align:center;margin:0 0 14px" id="authSub">Owner &amp; User Access</p>
+        <div class="tabs">
+          <button class="tab active" data-mode="login">Login</button>
+          <button class="tab" data-mode="signup">Sign Up</button>
+          <button class="tab" data-mode="owner">Create Owner</button>
         </div>
-      </div>
-
-      <div class="grid-3">
-        <div class="glass card-pad">
-          <div class="pill pill-info mb-3">Cloudflare</div>
-          <h3 style="font-size:1rem; margin-bottom:6px;" data-i18n="arch_cf_title">Edge Architecture</h3>
-          <p class="text-muted">Pages (Liquid Glass UI), Workers (API), D1 (users, signals, trades, settings), KV (latest prices), Durable Objects (live updates), Cron Triggers (5–15m).</p>
-        </div>
-        <div class="glass card-pad">
-          <div class="pill pill-buy mb-3">M15 · H1 · H4 · D1</div>
-          <h3 style="font-size:1rem; margin-bottom:6px;" data-i18n="arch_ind_title">Indicators & Risk Filter</h3>
-          <p class="text-muted">EMA, RSI, MACD, ATR, Bollinger Bands, Support/Resistance, trend & breakout checks. Risk filter pauses signals during high-impact news or extreme volatility.</p>
-        </div>
-        <div class="glass card-pad">
-          <div class="pill pill-warn mb-3">AI Engine</div>
-          <h3 style="font-size:1rem; margin-bottom:6px;" data-i18n="arch_ai_title">Claude AI Synthesis</h3>
-          <p class="text-muted">Combines technical confluence and sentiment into structured Entry, Stop Loss (SL), Take Profit (TP), Risk:Reward (R:R), and transparent rationale.</p>
-        </div>
-      </div>
-
-      <div class="disclaimer">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        <span data-i18n="disclaimer_text">Win rate displays actual recorded trade results only — never promised 80–100% figures.</span>
+        <form id="authForm">
+          <label for="email">Email</label>
+          <input id="email" type="email" required autocomplete="email" placeholder="name@example.com" />
+          <label for="password">Password</label>
+          <input id="password" type="password" required autocomplete="current-password" placeholder="••••••••" />
+          <button class="btn" id="authSubmit" type="submit">Login</button>
+          <button class="btn secondary" id="forgotBtn" type="button">Forgot Password</button>
+          <div class="msg" id="authMsg"></div>
+        </form>
       </div>
     </section>
 
-    <!-- 2. LOGIN PAGE (Centered) -->
-    <section id="page-login" class="page-view">
-      <div class="auth-center-wrap">
-        <div class="glass auth-card">
-          <div class="auth-logo-wrap">
-            <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
-              <rect width="64" height="64" rx="16" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.35)" stroke-width="2"/>
-              <path d="M32 12L49 48H40L32 30L24 48H15L32 12Z" fill="#38bdf8"/>
-              <circle cx="32" cy="43" r="4.5" fill="#34d399"/>
-            </svg>
-            <h2 style="font-size:1.25rem;font-weight:800;">ASTER SIGNAL</h2>
-            <p class="text-muted" data-i18n="login_sub">Owner and User sign in with the same portal</p>
-          </div>
-
-          <div class="auth-tabs">
-            <button class="auth-tab active" id="tab-signin" onclick="switchAuthTab('signin')" data-i18n="tab_signin">Sign In</button>
-            <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')" data-i18n="tab_signup">Sign Up</button>
-            <button class="auth-tab" id="tab-forgot" onclick="switchAuthTab('forgot')" data-i18n="tab_forgot">Forgot</button>
-          </div>
-
-          <!-- Sign In Form -->
-          <form id="form-signin" onsubmit="handleSignIn(event)">
-            <div class="form-group">
-              <label class="form-label" data-i18n="label_email">Email</label>
-              <input class="input" type="email" id="signin-email" required placeholder="name@example.com" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i18n="label_password">Password</label>
-              <div class="input-wrap">
-                <input class="input has-toggle" type="password" id="signin-password" required placeholder="Password" />
-                <button type="button" class="pwd-toggle" onclick="togglePwd('signin-password', this)" aria-label="Toggle password visibility"></button>
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary btn-full mt-2" data-i18n="btn_signin">Sign In</button>
-          </form>
-
-          <!-- Sign Up Form (New User only) -->
-          <form id="form-signup" class="hidden" onsubmit="handleSignUp(event)">
-            <div class="form-group">
-              <label class="form-label" data-i18n="label_name">Full Name</label>
-              <input class="input" type="text" id="signup-name" required placeholder="Trader Name" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i18n="label_email">Email</label>
-              <input class="input" type="email" id="signup-email" required placeholder="user@example.com" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i18n="label_password">Password</label>
-              <div class="input-wrap">
-                <input class="input has-toggle" type="password" id="signup-password" required placeholder="Password" />
-                <button type="button" class="pwd-toggle" onclick="togglePwd('signup-password', this)" aria-label="Toggle password visibility"></button>
-              </div>
-            </div>
-            <p class="text-muted mb-3" style="font-size:0.75rem;" data-i18n="trial_note">New users automatically receive a 7-day free trial.</p>
-            <button type="submit" class="btn btn-primary btn-full" data-i18n="btn_create_user">Create User Account</button>
-          </form>
-
-          <!-- Forgot Password Form -->
-          <form id="form-forgot" class="hidden" onsubmit="handleForgot(event, 'forgot-email')">
-            <div class="form-group">
-              <label class="form-label" data-i18n="label_email">Email</label>
-              <input class="input" type="email" id="forgot-email" required placeholder="name@example.com" />
-            </div>
-            <button type="submit" class="btn btn-primary btn-full mt-2" data-i18n="btn_reset_pwd">Send Reset Link</button>
-          </form>
-        </div>
+    <!-- Dashboard -->
+    <section id="page-dashboard" class="hidden">
+      <div class="row" style="margin-bottom:14px">
+        <h2 style="margin:0">Dashboard</h2>
+        <span class="badge" id="apiStatus">Checking API...</span>
+      </div>
+      <div class="grid">
+        <div class="card glass"><div class="muted">Active Signals</div><div class="kpi" id="kpiSignals">0</div></div>
+        <div class="card glass"><div class="muted">Verified Win Rate</div><div class="kpi" id="kpiWin">0%</div></div>
+        <div class="card glass"><div class="muted">Account Role</div><div class="kpi" id="kpiRole">Guest</div></div>
       </div>
     </section>
 
-    <!-- 3. CREATE OWNER PAGE (Centered) -->
-    <section id="page-create-owner" class="page-view">
-      <div class="auth-center-wrap">
-        <div class="glass auth-card">
-          <div class="auth-logo-wrap">
-            <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
-              <rect width="64" height="64" rx="16" fill="rgba(99,102,241,0.16)" stroke="rgba(129,140,248,0.4)" stroke-width="2"/>
-              <path d="M32 12L49 48H40L32 30L24 48H15L32 12Z" fill="#818cf8"/>
-              <circle cx="32" cy="43" r="4.5" fill="#34d399"/>
-            </svg>
-            <h2 style="font-size:1.25rem;font-weight:800;" data-i18n="nav_create_owner">Create Owner</h2>
-            <p class="text-muted" data-i18n="owner_sub">Register an Owner administrator account</p>
-          </div>
-
-          <div class="auth-tabs cols-2">
-            <button class="auth-tab active" id="otab-create" onclick="switchOwnerTab('create')" data-i18n="nav_create_owner">Create Owner</button>
-            <button class="auth-tab" id="otab-forgot" onclick="switchOwnerTab('forgot')" data-i18n="tab_forgot">Forgot</button>
-          </div>
-
-          <form id="form-owner-create" onsubmit="handleCreateOwner(event)">
-            <div class="form-group">
-              <label class="form-label" data-i18n="label_name">Full Name</label>
-              <input class="input" type="text" id="owner-name" required placeholder="Owner Name" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i18n="label_email">Email</label>
-              <input class="input" type="email" id="owner-email" required placeholder="owner@astersignal.io" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i18n="label_password">Password</label>
-              <div class="input-wrap">
-                <input class="input has-toggle" type="password" id="owner-password" required placeholder="Password" />
-                <button type="button" class="pwd-toggle" onclick="togglePwd('owner-password', this)" aria-label="Toggle password visibility"></button>
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary btn-full mt-2" data-i18n="btn_create_owner">Create Owner Account</button>
-          </form>
-
-          <form id="form-owner-forgot" class="hidden" onsubmit="handleForgot(event, 'owner-forgot-email')">
-            <div class="form-group">
-              <label class="form-label" data-i18n="label_email">Email</label>
-              <input class="input" type="email" id="owner-forgot-email" required placeholder="owner@astersignal.io" />
-            </div>
-            <button type="submit" class="btn btn-primary btn-full mt-2" data-i18n="btn_reset_pwd">Send Reset Link</button>
-          </form>
+    <!-- Live Signals -->
+    <section id="page-signals" class="hidden">
+      <div class="card glass">
+        <div class="row" style="margin-bottom:10px">
+          <h2 style="margin:0">Live Signals</h2>
+          <button class="btn secondary" id="refreshSignalsBtn" style="width:auto;margin:0;padding:8px 14px">Refresh</button>
         </div>
+        <div id="signalsList" class="grid"></div>
       </div>
     </section>
 
-    <!-- 4. DASHBOARD PAGE -->
-    <section id="page-dashboard" class="page-view">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title" data-i18n="nav_dashboard">Dashboard</h1>
-          <p class="page-sub" data-i18n="dash_sub">Live market overview, indicator confluence & actual performance</p>
-        </div>
-        <span class="pill pill-buy" data-i18n="risk_filter_ok">Risk Filter: Normal Volatility</span>
-      </div>
-
-      <!-- Ticker Strip -->
-      <div class="ticker-strip" id="ticker-strip"></div>
-
-      <!-- KPI Cards -->
-      <div class="grid-4 mb-3">
-        <div class="glass card-pad">
-          <div class="kpi-label" data-i18n="kpi_live">Live Signals</div>
-          <div class="kpi-val" id="kpi-live-count">4</div>
-          <div class="kpi-sub">M15 · H1 · H4 · D1</div>
-        </div>
-        <div class="glass card-pad">
-          <div class="kpi-label" data-i18n="kpi_winrate">Actual Win Rate</div>
-          <div class="kpi-val" id="kpi-winrate" style="color:var(--success);">0%</div>
-          <div class="kpi-sub" data-i18n="kpi_actual_note">From closed trades</div>
-        </div>
-        <div class="glass card-pad">
-          <div class="kpi-label" data-i18n="kpi_rr">Average R:R</div>
-          <div class="kpi-val">1 : 2.1</div>
-          <div class="kpi-sub">Realized ratio</div>
-        </div>
-        <div class="glass card-pad">
-          <div class="kpi-label" data-i18n="kpi_assets">Active Assets</div>
-          <div class="kpi-val">5</div>
-          <div class="kpi-sub">XAU · BTC · NAS · OIL · FX</div>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <!-- SVG Equity Chart -->
-        <div class="glass card-pad">
-          <div class="flex-row justify-between mb-3">
-            <strong data-i18n="equity_title">Actual Equity Curve (R-Multiple)</strong>
-            <span class="pill pill-info">+8.4R</span>
-          </div>
-          <svg viewBox="0 0 420 170" width="100%" height="170" style="display:block;">
-            <defs>
-              <linearGradient id="eqFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
-                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"/>
-              </linearGradient>
-            </defs>
-            <line x1="20" y1="35" x2="405" y2="35" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4"/>
-            <line x1="20" y1="85" x2="405" y2="85" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4"/>
-            <line x1="20" y1="135" x2="405" y2="135" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4"/>
-            <path d="M20,128 L75,112 L130,120 L185,92 L240,78 L295,88 L350,52 L405,34 L405,150 L20,150 Z" fill="url(#eqFill)"/>
-            <polyline fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="20,128 75,112 130,120 185,92 240,78 295,88 350,52 405,34"/>
-            <circle cx="405" cy="34" r="5" fill="#34d399"/>
-          </svg>
-        </div>
-
-        <!-- Multi-timeframe Snapshot -->
-        <div class="glass card-pad">
-          <strong class="mb-3" style="display:block;" data-i18n="mtf_title">Multi-Timeframe Indicators (XAUUSD)</strong>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>TF</th><th>EMA</th><th>RSI</th><th>MACD</th><th>ATR</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>M15</strong></td><td><span class="pill pill-buy">Bull</span></td><td>58.2</td><td>+1.4</td><td>4.1</td></tr>
-                <tr><td><strong>H1</strong></td><td><span class="pill pill-buy">Bull</span></td><td>61.5</td><td>+2.8</td><td>8.6</td></tr>
-                <tr><td><strong>H4</strong></td><td><span class="pill pill-warn">Range</span></td><td>52.0</td><td>+0.4</td><td>16.2</td></tr>
-                <tr><td><strong>D1</strong></td><td><span class="pill pill-buy">Bull</span></td><td>64.1</td><td>+5.1</td><td>29.4</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+    <!-- History -->
+    <section id="page-history" class="hidden">
+      <div class="card glass">
+        <h2 style="margin:0 0 10px">History &amp; Win Rate</h2>
+        <p class="muted">Real closed results only — no promised 80–100% figures.</p>
+        <table>
+          <thead><tr><th>Pair</th><th>Side</th><th>R:R</th><th>Result</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- 5. LIVE SIGNALS PAGE -->
-    <section id="page-signals" class="page-view">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title" data-i18n="nav_signals">Live Signals</h1>
-          <p class="page-sub" data-i18n="signals_sub">AI-synthesized setups with Entry, SL, TP, R:R and rationale</p>
-        </div>
-        <div class="flex-row">
-          <select class="select" id="filter-asset" style="width:140px;" onchange="renderSignals()">
-            <option value="ALL">All Assets</option>
-            <option value="XAUUSD">XAUUSD</option>
-            <option value="BTCUSD">BTCUSD</option>
-            <option value="NAS100">NAS100</option>
-            <option value="OIL">OIL</option>
-            <option value="EURUSD">EURUSD</option>
-          </select>
-          <select class="select" id="filter-tf" style="width:110px;" onchange="renderSignals()">
-            <option value="ALL">All TF</option>
-            <option value="M15">M15</option>
-            <option value="H1">H1</option>
-            <option value="H4">H4</option>
-            <option value="D1">D1</option>
-          </select>
-        </div>
-      </div>
-      <div class="grid-2" id="signals-grid"></div>
-    </section>
-
-    <!-- 6. SIGNAL HISTORY & WIN RATE -->
-    <section id="page-history" class="page-view">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title" data-i18n="nav_history">Signal History & Win Rate</h1>
-          <p class="page-sub" data-i18n="history_sub">Verified closed outcomes calculated dynamically from the table below</p>
-        </div>
-        <span class="pill pill-buy" id="history-winrate-badge">Actual Win Rate: 0%</span>
-      </div>
-
-      <div class="glass card-pad">
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Asset</th>
-                <th>TF</th>
-                <th>Side</th>
-                <th>Entry</th>
-                <th>SL / TP</th>
-                <th>Result</th>
-                <th>Realized R</th>
-              </tr>
-            </thead>
-            <tbody id="history-tbody"></tbody>
-          </table>
-        </div>
+    <!-- Calculator -->
+    <section id="page-calculator" class="hidden">
+      <div class="card glass" style="max-width:480px">
+        <h2 style="margin:0 0 10px">Risk Calculator</h2>
+        <label>Balance (USD)</label><input id="calcBal" type="number" value="1000" />
+        <label>Risk (%)</label><input id="calcRisk" type="number" step="0.1" value="1" />
+        <label>Stop Loss (pips / pts)</label><input id="calcSl" type="number" value="20" />
+        <button class="btn" id="calcBtn" type="button">Calculate</button>
+        <div class="msg" id="calcOut"></div>
       </div>
     </section>
 
-    <!-- 7. RISK CALCULATOR -->
-    <section id="page-calculator" class="page-view">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title" data-i18n="nav_calc">Risk Calculator</h1>
-          <p class="page-sub" data-i18n="calc_sub">Compute optimal position size, dollar risk, and reward ratio</p>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="glass card-pad">
-          <div class="form-group">
-            <label class="form-label">Account Balance ($)</label>
-            <input class="input" type="number" id="calc-balance" value="10000" oninput="calculateRisk()" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Risk per Trade (%)</label>
-            <input class="input" type="number" step="0.1" id="calc-risk" value="1.0" oninput="calculateRisk()" />
-          </div>
-          <div class="grid-3">
-            <div class="form-group">
-              <label class="form-label">Entry Price</label>
-              <input class="input" type="number" step="0.01" id="calc-entry" value="2645.50" oninput="calculateRisk()" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Stop Loss</label>
-              <input class="input" type="number" step="0.01" id="calc-sl" value="2635.50" oninput="calculateRisk()" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Take Profit</label>
-              <input class="input" type="number" step="0.01" id="calc-tp" value="2668.50" oninput="calculateRisk()" />
-            </div>
-          </div>
-        </div>
-
-        <div class="glass card-pad" style="display:flex;flex-direction:column;justify-content:center;gap:14px;">
-          <div class="glass-soft card-pad">
-            <div class="kpi-label">Risk Amount</div>
-            <div class="kpi-val" id="res-risk-usd" style="color:var(--danger);">$100.00</div>
-          </div>
-          <div class="glass-soft card-pad">
-            <div class="kpi-label">Potential Reward</div>
-            <div class="kpi-val" id="res-reward-usd" style="color:var(--success);">$230.00</div>
-          </div>
-          <div class="grid-2">
-            <div class="glass-soft card-pad">
-              <div class="kpi-label">Estimated Lot Size</div>
-              <div class="kpi-val" id="res-lots">0.10</div>
-            </div>
-            <div class="glass-soft card-pad">
-              <div class="kpi-label">Risk : Reward</div>
-              <div class="kpi-val" id="res-rr">1 : 2.30</div>
-            </div>
-          </div>
-        </div>
+    <!-- Pricing -->
+    <section id="page-pricing" class="hidden">
+      <div class="grid">
+        <div class="card glass"><h3>Free Trial</h3><div class="kpi">$0</div><p class="muted">Automatic short trial for new users.</p></div>
+        <div class="card glass"><h3>Monthly</h3><div class="kpi">$29/mo</div><p class="muted">Live signals, alerts &amp; calculator.</p></div>
       </div>
     </section>
 
-    <!-- 8. PRICING (Display Only) -->
-    <section id="page-pricing" class="page-view">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title" data-i18n="nav_pricing">Pricing</h1>
-          <p class="page-sub" data-i18n="pricing_sub">Monthly plans (display only — no online checkout)</p>
+    <!-- Admin -->
+    <section id="page-admin" class="hidden">
+      <div class="card glass">
+        <div class="row" style="margin-bottom:10px">
+          <h2 style="margin:0">Admin Panel</h2>
+          <button class="btn secondary" id="refreshUsersBtn" style="width:auto;margin:0;padding:8px 14px">Refresh List</button>
         </div>
-      </div>
-      <div class="grid-3">
-        <div class="glass card-pad">
-          <div class="pill pill-info mb-3">Free Trial</div>
-          <h2 style="font-size:1.8rem;font-weight:800;">$0 <span class="text-muted">/ 7d</span></h2>
-          <ul class="text-muted mt-3" style="list-style:none;display:flex;flex-direction:column;gap:8px;">
-            <li>• Automatic on new user signup</li>
-            <li>• Dashboard & Risk Calculator</li>
-            <li>• M15 / H1 delayed signals</li>
-          </ul>
-        </div>
-        <div class="glass card-pad" style="border-color:rgba(56,189,248,0.45);">
-          <div class="pill pill-buy mb-3">Pro</div>
-          <h2 style="font-size:1.8rem;font-weight:800;">$29 <span class="text-muted">/ mo</span></h2>
-          <ul class="text-muted mt-3" style="list-style:none;display:flex;flex-direction:column;gap:8px;">
-            <li>• All Live Signals (M15–D1)</li>
-            <li>• AI Rationale & Risk Filter</li>
-            <li>• Telegram alert notifications</li>
-          </ul>
-        </div>
-        <div class="glass card-pad">
-          <div class="pill pill-warn mb-3">Elite</div>
-          <h2 style="font-size:1.8rem;font-weight:800;">$59 <span class="text-muted">/ mo</span></h2>
-          <ul class="text-muted mt-3" style="list-style:none;display:flex;flex-direction:column;gap:8px;">
-            <li>• Everything in Pro</li>
-            <li>• Priority Durable Object stream</li>
-            <li>• Backtesting & full history export</li>
-          </ul>
-        </div>
+        <table>
+          <thead><tr><th>Email</th><th>Role</th><th>Expires</th></tr></thead>
+          <tbody id="usersBody"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- 9. SETTINGS PAGE (Theme Mode Lives Here) -->
-    <section id="page-settings" class="page-view">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title" data-i18n="nav_settings">Settings</h1>
-          <p class="page-sub" data-i18n="settings_sub">Appearance, notifications, and account preferences</p>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="glass card-pad">
-          <h3 style="font-size:1rem;margin-bottom:12px;" data-i18n="theme_title">Theme Mode</h3>
-          <div class="theme-grid">
-            <button class="theme-opt" data-theme-choice="dark" onclick="setThemeMode('dark')">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-              <span data-i18n="theme_dark">Dark</span>
-            </button>
-            <button class="theme-opt" data-theme-choice="light" onclick="setThemeMode('light')">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-              <span data-i18n="theme_light">Light</span>
-            </button>
-            <button class="theme-opt" data-theme-choice="auto" onclick="setThemeMode('auto')">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              <span data-i18n="theme_auto">Auto</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="glass card-pad">
-          <h3 style="font-size:1rem;margin-bottom:6px;" data-i18n="notif_title">Notifications & Filters</h3>
-          <div class="setting-row">
-            <div>
-              <strong style="font-size:0.86rem;">Telegram Alerts</strong>
-              <div class="text-muted" style="font-size:0.75rem;">Send instant signal cards to Telegram</div>
-            </div>
-            <label class="switch"><input type="checkbox" checked onchange="showToast('Telegram Alerts updated')" /><span class="slider"></span></label>
-          </div>
-          <div class="setting-row">
-            <div>
-              <strong style="font-size:0.86rem;">High-Volatility Risk Filter</strong>
-              <div class="text-muted" style="font-size:0.75rem;">Pause signals during major news events</div>
-            </div>
-            <label class="switch"><input type="checkbox" checked onchange="showToast('Risk Filter updated')" /><span class="slider"></span></label>
-          </div>
-          <div class="setting-row">
-            <div>
-              <strong style="font-size:0.86rem;" id="settings-acct-name">Guest</strong>
-              <div class="text-muted" style="font-size:0.75rem;" id="settings-acct-exp">Not signed in</div>
-            </div>
-            <span class="pill pill-info" id="settings-acct-role">Guest</span>
-          </div>
-        </div>
+    <!-- Settings -->
+    <section id="page-settings" class="hidden">
+      <div class="card glass" style="max-width:480px">
+        <h2 style="margin:0 0 10px">Settings</h2>
+        <label for="themeSelect">Appearance</label>
+        <select id="themeSelect">
+          <option value="auto">Auto (System)</option>
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+        <label for="apiUrlInput">Cloudflare Worker API URL</label>
+        <input id="apiUrlInput" type="url" placeholder="https://aster-signal-api.xxx.workers.dev" />
+        <button class="btn" id="saveSettingsBtn" type="button">Save Settings</button>
+        <div class="msg" id="settingsMsg"></div>
       </div>
     </section>
-
-    <!-- 10. ADMIN PANEL -->
-    <section id="page-admin" class="page-view">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title" data-i18n="nav_admin">Admin Panel</h1>
-          <p class="page-sub" data-i18n="admin_sub">Manage accounts, inspect expirations, and monitor Cloudflare services</p>
-        </div>
-        <button class="btn btn-glass btn-sm" onclick="renderAdminUsers(true)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-          <span data-i18n="btn_refresh">Refresh List</span>
-        </button>
-      </div>
-
-      <!-- Cloudflare Status -->
-      <div class="grid-3 mb-3">
-        <div class="glass card-pad flex-row justify-between"><span class="text-muted">Cloudflare D1</span><span class="pill pill-buy">Healthy</span></div>
-        <div class="glass card-pad flex-row justify-between"><span class="text-muted">Workers API</span><span class="pill pill-buy">14ms</span></div>
-        <div class="glass card-pad flex-row justify-between"><span class="text-muted">Cron Trigger</span><span class="pill pill-info">Every 10m</span></div>
-      </div>
-
-      <div class="glass card-pad mb-3">
-        <div class="flex-row justify-between mb-3">
-          <strong>User & Owner Roster</strong>
-          <span class="pill pill-warn" style="font-size:0.7rem;">Staging test accounts hidden</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Role</th>
-                <th>Status</th>
-                <th>Expires</th>
-              </tr>
-            </thead>
-            <tbody id="admin-users-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <div id="toast-container"></div>
-
   <script>
-    /* =====================================================================
-       i18n DICTIONARY (Khmer, English, Chinese)
-       ===================================================================== */
-    const I18N = {
-      en: {
-        menu_nav: "Navigation",
-        menu_account: "Account & System",
-        menu_language: "Language",
-        nav_landing: "Landing",
-        nav_dashboard: "Dashboard",
-        nav_signals: "Live Signals",
-        nav_history: "Signal History & Win Rate",
-        nav_calc: "Risk Calculator",
-        nav_pricing: "Pricing",
-        nav_settings: "Settings",
-        nav_admin: "Admin Panel",
-        nav_login: "Login",
-        nav_create_owner: "Create Owner",
-        logout: "Logout",
-        hero_badge: "Cloudflare Edge + AI Synthesis",
-        hero_title: "Quantitative Trading Intelligence",
-        hero_desc: "Automated multi-timeframe analysis across XAUUSD, BTCUSD, NAS100, OIL, and Forex powered by Cloudflare Pages, Workers, D1, KV, Durable Objects, and Cron Triggers (5–15m).",
-        btn_open_dashboard: "Open Dashboard",
-        arch_cf_title: "Edge Architecture",
-        arch_ind_title: "Indicators & Risk Filter",
-        arch_ai_title: "Claude AI Synthesis",
-        disclaimer_text: "Win rate displays actual recorded trade results only — never promised 80–100% figures.",
-        login_sub: "Owner and User sign in with the same portal",
-        owner_sub: "Register an Owner administrator account",
-        tab_signin: "Sign In",
-        tab_signup: "Sign Up",
-        tab_forgot: "Forgot",
-        label_name: "Full Name",
-        label_email: "Email",
-        label_password: "Password",
-        trial_note: "New users automatically receive a 7-day free trial.",
-        btn_signin: "Sign In",
-        btn_create_user: "Create User Account",
-        btn_create_owner: "Create Owner Account",
-        btn_reset_pwd: "Send Reset Link",
-        dash_sub: "Live market overview, indicator confluence & actual performance",
-        risk_filter_ok: "Risk Filter: Normal Volatility",
-        kpi_live: "Live Signals",
-        kpi_winrate: "Actual Win Rate",
-        kpi_actual_note: "From closed trades",
-        kpi_rr: "Average R:R",
-        kpi_assets: "Active Assets",
-        equity_title: "Actual Equity Curve (R-Multiple)",
-        mtf_title: "Multi-Timeframe Indicators (XAUUSD)",
-        signals_sub: "AI-synthesized setups with Entry, SL, TP, R:R and rationale",
-        history_sub: "Verified closed outcomes calculated dynamically from the table below",
-        calc_sub: "Compute optimal position size, dollar risk, and reward ratio",
-        pricing_sub: "Monthly plans (display only — no online checkout)",
-        settings_sub: "Appearance, notifications, and account preferences",
-        theme_title: "Theme Mode",
-        theme_dark: "Dark",
-        theme_light: "Light",
-        theme_auto: "Auto",
-        notif_title: "Notifications & Filters",
-        admin_sub: "Manage accounts, inspect expirations, and monitor Cloudflare services",
-        btn_refresh: "Refresh List",
-        notif_toast: "All systems operational. 4 live signals active."
-      },
-      km: {
-        menu_nav: "ម៉ឺនុយ",
-        menu_account: "គណនី និងប្រព័ន្ធ",
-        menu_language: "ភាសា",
-        nav_landing: "ទំព័រដើម",
-        nav_dashboard: "ផ្ទាំងគ្រប់គ្រង",
-        nav_signals: "សញ្ញាផ្ទាល់",
-        nav_history: "ប្រវត្តិសញ្ញា និង Win Rate",
-        nav_calc: "គណនាហានិភ័យ",
-        nav_pricing: "តម្លៃ",
-        nav_settings: "ការកំណត់",
-        nav_admin: "ផ្ទាំង Admin",
-        nav_login: "ចូលគណនី",
-        nav_create_owner: "បង្កើត Owner",
-        logout: "ចាកចេញ",
-        hero_badge: "Cloudflare Edge + AI Synthesis",
-        hero_title: "ប្រព័ន្ធវិភាគសញ្ញាជួញដូរឆ្លាតវៃ",
-        hero_desc: "វិភាគពហុ Timeframe លើ XAUUSD, BTCUSD, NAS100, OIL និង Forex ដោយប្រើ Cloudflare Pages, Workers, D1, KV, Durable Objects និង Cron Triggers (5–15 នាទី)។",
-        btn_open_dashboard: "បើកផ្ទាំងគ្រប់គ្រង",
-        arch_cf_title: "ស្ថាបត្យកម្ម Cloudflare",
-        arch_ind_title: "Indicators & Risk Filter",
-        arch_ai_title: "ការផ្សំ AI (Claude)",
-        disclaimer_text: "Win rate នឹងបង្ហាញតាមលទ្ធផលពិតប្រាកដប៉ុណ្ណោះ មិនមែនលេខសន្យា 80–100% ទេ។",
-        login_sub: "Owner និង User អាចចូលគណនីបានដូចគ្នា",
-        owner_sub: "ចុះឈ្មោះគណនីអ្នកគ្រប់គ្រង Owner",
-        tab_signin: "ចូល",
-        tab_signup: "ចុះឈ្មោះ",
-        tab_forgot: "ភ្លេចពាក្យសម្ងាត់",
-        label_name: "ឈ្មោះពេញ",
-        label_email: "អ៊ីមែល",
-        label_password: "ពាក្យសម្ងាត់",
-        trial_note: "អ្នកប្រើថ្មីទទួលបាន Free Trial 7 ថ្ងៃដោយស្វ័យប្រវត្តិ។",
-        btn_signin: "ចូលគណនី",
-        btn_create_user: "បង្កើតគណនី User",
-        btn_create_owner: "បង្កើតគណនី Owner",
-        btn_reset_pwd: "ផ្ញើតំណកំណត់ឡើងវិញ",
-        dash_sub: "ទិដ្ឋភាពទីផ្សារផ្ទាល់ និងលទ្ធផលពិតប្រាកដ",
-        risk_filter_ok: "Risk Filter: ភាពប្រែប្រួលធម្មតា",
-        kpi_live: "សញ្ញាផ្ទាល់",
-        kpi_winrate: "Win Rate ពិត",
-        kpi_actual_note: "ពីប្រតិបត្តិការបានបិទ",
-        kpi_rr: "មធ្យម R:R",
-        kpi_assets: "ទ្រព្យសកម្ម",
-        equity_title: "ក្រាហ្វសមតុល្យពិត (R-Multiple)",
-        mtf_title: "Indicators ពហុ Timeframe (XAUUSD)",
-        signals_sub: "សញ្ញា AI មាន Entry, SL, TP, R:R និងហេតុផល",
-        history_sub: "លទ្ធផលបានបិទគណនាដោយស្វ័យប្រវត្តិពីតារាងខាងក្រោម",
-        calc_sub: "គណនាទំហំ Lot និងហានិភ័យ",
-        pricing_sub: "តម្លៃប្រចាំខែ (បង្ហាញតែប៉ុណ្ណោះ)",
-        settings_sub: "រូបរាង ការជូនដំណឹង និងព័ត៌មានគណនី",
-        theme_title: "ម៉ូដពន្លឺ / ងងឹត",
-        theme_dark: "ងងឹត",
-        theme_light: "ភ្លឺ",
-        theme_auto: "ស្វ័យប្រវត្តិ",
-        notif_title: "ការជូនដំណឹង និង Filter",
-        admin_sub: "គ្រប់គ្រងគណនី និងពិនិត្យសេវាកម្ម Cloudflare",
-        btn_refresh: "ផ្ទុកបញ្ជីឡើងវិញ",
-        notif_toast: "ប្រព័ន្ធដំណើរការល្អ។ មានសញ្ញាផ្ទាល់ 4។"
-      },
-      zh: {
-        menu_nav: "导航菜单",
-        menu_account: "账户与系统",
-        menu_language: "语言",
-        nav_landing: "首页",
-        nav_dashboard: "仪表盘",
-        nav_signals: "实时信号",
-        nav_history: "历史与胜率",
-        nav_calc: "风险计算器",
-        nav_pricing: "价格方案",
-        nav_settings: "设置",
-        nav_admin: "管理面板",
-        nav_login: "登录",
-        nav_create_owner: "创建所有者",
-        logout: "退出登录",
-        hero_badge: "Cloudflare Edge + AI 合成",
-        hero_title: "量化交易智能分析平台",
-        hero_desc: "基于 Cloudflare Pages、Workers、D1、KV、Durable Objects 与 Cron Triggers (5–15分钟) 的多周期分析系统。",
-        btn_open_dashboard: "打开仪表盘",
-        arch_cf_title: "边缘架构",
-        arch_ind_title: "指标与风控过滤",
-        arch_ai_title: "Claude AI 综合研判",
-        disclaimer_text: "胜率仅展示真实记录的交易结果，绝不承诺 80–100%。",
-        login_sub: "Owner 与 User 使用同一入口登录",
-        owner_sub: "注册 Owner 管理员账户",
-        tab_signin: "登录",
-        tab_signup: "注册",
-        tab_forgot: "忘记密码",
-        label_name: "姓名",
-        label_email: "邮箱",
-        label_password: "密码",
-        trial_note: "新用户自动获得 7 天免费试用。",
-        btn_signin: "登录",
-        btn_create_user: "创建用户账户",
-        btn_create_owner: "创建 Owner 账户",
-        btn_reset_pwd: "发送重置链接",
-        dash_sub: "实时行情总览、指标共振与真实表现",
-        risk_filter_ok: "风控过滤：波动正常",
-        kpi_live: "实时信号",
-        kpi_winrate: "真实胜率",
-        kpi_actual_note: "来自已平仓记录",
-        kpi_rr: "平均盈亏比",
-        kpi_assets: "活跃品种",
-        equity_title: "真实净值曲线 (R 倍数)",
-        mtf_title: "多周期指标快照 (XAUUSD)",
-        signals_sub: "包含入场、止损、止盈、盈亏比与 AI 理由",
-        history_sub: "根据下表已平仓记录动态计算胜率",
-        calc_sub: "计算合理仓位、风险金额与盈亏比",
-        pricing_sub: "月度套餐（仅展示，无在线支付）",
-        settings_sub: "外观主题、通知与账户信息",
-        theme_title: "主题模式",
-        theme_dark: "深色",
-        theme_light: "浅色",
-        theme_auto: "自动",
-        notif_title: "通知与过滤",
-        admin_sub: "管理账户、到期时间与 Cloudflare 服务状态",
-        btn_refresh: "刷新列表",
-        notif_toast: "系统运行正常，当前有 4 个实时信号。"
+    const DEFAULT_API = 'https://aster-signal-api.your-subdomain.workers.dev';
+    const state = {
+      mode: 'login',
+      apiBase: localStorage.getItem('aster_api') || DEFAULT_API,
+      theme: localStorage.getItem('aster_theme') || 'auto',
+      lang: localStorage.getItem('aster_lang') || 'km',
+      token: localStorage.getItem('aster_token') || '',
+      user: JSON.parse(localStorage.getItem('aster_user') || 'null'),
+      signals: [
+        { symbol: 'XAUUSD', timeframe: 'H1', side: 'BUY', entry: 2642.5, sl: 2631.0, tp: 2668.0, rr: 2.2, status: 'open' },
+        { symbol: 'BTCUSD', timeframe: 'H4', side: 'SELL', entry: 98400, sl: 99600, tp: 95800, rr: 2.1, status: 'win' }
+      ]
+    };
+
+    function applyTheme(t) {
+      state.theme = t;
+      localStorage.setItem('aster_theme', t);
+      const effective = t === 'auto'
+        ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : t;
+      document.documentElement.setAttribute('data-theme', effective);
+      document.getElementById('themeSelect').value = t;
+    }
+
+    function showPage(name) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('page-' + name).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === name));
+      closeDrawer();
+      if (name === 'signals') loadSignals();
+      if (name === 'admin') loadUsers();
+      updateDashboard();
+    }
+
+    function openDrawer() {
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('backdrop').classList.add('open');
+    }
+    function closeDrawer() {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('backdrop').classList.remove('open');
+    }
+
+    async function api(path, opts = {}) {
+      const base = state.apiBase.replace(/\/+$/, '');
+      if (!base || base.includes('your-subdomain')) throw new Error('local-mode');
+      const res = await fetch(base + path, {
+        ...opts,
+        headers: {
+          'Content-Type': 'application/json',
+          ...(state.token ? { Authorization: 'Bearer ' + state.token } : {}),
+          ...(opts.headers || {})
+        }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    function updateDashboard() {
+      document.getElementById('kpiSignals').textContent = state.signals.length;
+      const closed = state.signals.filter(s => s.status === 'win' || s.status === 'loss');
+      const wins = closed.filter(s => s.status === 'win').length;
+      document.getElementById('kpiWin').textContent = closed.length ? Math.round((wins / closed.length) * 100) + '%' : '0%';
+      document.getElementById('kpiRole').textContent = state.user?.role || 'Guest';
+
+      document.getElementById('historyBody').innerHTML = state.signals.map(s =>
+        `<tr><td>${s.symbol}</td><td class="${s.side === 'BUY' ? 'buy' : 'sell'}">${s.side}</td><td>1:${s.rr || 2}</td><td>${s.status}</td></tr>`
+      ).join('');
+    }
+
+    async function loadSignals() {
+      try {
+        const data = await api('/api/signals');
+        if (Array.isArray(data.signals) && data.signals.length) state.signals = data.signals;
+      } catch (_) {}
+      document.getElementById('signalsList').innerHTML = state.signals.map(s => `
+        <div class="card glass">
+          <div class="row"><strong>${s.symbol}</strong><span class="badge ${s.side === 'BUY' ? 'buy' : 'sell'}">${s.side}</span></div>
+          <p class="muted">${s.timeframe} · R:R 1:${s.rr || 2}</p>
+          <div>Entry: ${s.entry} · SL: ${s.sl} · TP: ${s.tp}</div>
+        </div>
+      `).join('');
+      updateDashboard();
+    }
+
+    async function loadUsers() {
+      const tbody = document.getElementById('usersBody');
+      try {
+        const data = await api('/api/admin/users');
+        tbody.innerHTML = (data.users || []).map(u =>
+          `<tr><td>${u.email}</td><td>${u.role}</td><td>${u.expires_at ? u.expires_at.slice(0,10) : '-'}</td></tr>`
+        ).join('') || '<tr><td colspan="3" class="muted">No users</td></tr>';
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="3" class="muted">${e.message === 'local-mode' ? 'Set Worker API URL in Settings' : e.message}</td></tr>`;
+      }
+    }
+
+    // Event wiring
+    document.getElementById('menuBtn').onclick = openDrawer;
+    document.getElementById('closeDrawer').onclick = closeDrawer;
+    document.getElementById('backdrop').onclick = closeDrawer;
+    document.querySelectorAll('.nav-btn[data-page]').forEach(b => b.onclick = () => showPage(b.dataset.page));
+
+    document.querySelectorAll('.tab').forEach(t => {
+      t.onclick = () => {
+        state.mode = t.dataset.mode;
+        document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
+        const labels = { login: 'Login', signup: 'Sign Up', owner: 'Create Owner' };
+        document.getElementById('authSubmit').textContent = labels[state.mode];
+      };
+    });
+
+    document.getElementById('authForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const msg = document.getElementById('authMsg');
+      const pathMap = {
+        login: '/api/auth/login',
+        signup: '/api/auth/register',
+        owner: '/api/auth/create-owner'
+      };
+      try {
+        const res = await api(pathMap[state.mode], { method: 'POST', body: JSON.stringify({ email, password }) });
+        state.token = res.token || '';
+        state.user = res.user || { email, role: state.mode === 'owner' ? 'owner' : 'user' };
+        localStorage.setItem('aster_token', state.token);
+        localStorage.setItem('aster_user', JSON.stringify(state.user));
+        msg.textContent = 'Connected to Cloudflare API.';
+        showPage('dashboard');
+      } catch (err) {
+        if (err.message === 'local-mode') {
+          state.user = { email, role: state.mode === 'owner' ? 'owner' : 'user' };
+          localStorage.setItem('aster_user', JSON.stringify(state.user));
+          msg.textContent = 'Local preview login (set Worker URL in Settings for live DB).';
+          showPage('dashboard');
+        } else {
+          msg.textContent = err.message;
+        }
       }
     };
 
-    /* =====================================================================
-       STATE & SEED DATA
-       ===================================================================== */
-    const STORAGE_KEYS = {
-      USERS: "aster_users_v1",
-      SESSION: "aster_session_v1",
-      LANG: "aster_lang_v1",
-      THEME: "aster_theme_v1"
+    document.getElementById('forgotBtn').onclick = async () => {
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('authMsg');
+      if (!email) return (msg.textContent = 'Enter email first.');
+      try {
+        await api('/api/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) });
+        msg.textContent = 'Reset request sent.';
+      } catch {
+        msg.textContent = 'Reset request queued locally.';
+      }
     };
 
-    const EYE_OPEN = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
-    const EYE_OFF = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+    document.getElementById('logoutBtn').onclick = () => {
+      state.token = '';
+      state.user = null;
+      localStorage.removeItem('aster_token');
+      localStorage.removeItem('aster_user');
+      showPage('auth');
+    };
 
-    const TICKERS = [
-      { sym: "XAUUSD", price: "2,645.50", chg: "+0.64%", up: true },
-      { sym: "BTCUSD", price: "98,420", chg: "+2.18%", up: true },
-      { sym: "NAS100", price: "21,310", chg: "-0.31%", up: false },
-      { sym: "OIL", price: "71.85", chg: "+0.42%", up: true },
-      { sym: "EURUSD", price: "1.0524", chg: "-0.12%", up: false }
-    ];
+    document.getElementById('calcBtn').onclick = () => {
+      const bal = +document.getElementById('calcBal').value || 0;
+      const risk = +document.getElementById('calcRisk').value || 0;
+      const sl = +document.getElementById('calcSl').value || 1;
+      const riskAmt = (bal * risk) / 100;
+      document.getElementById('calcOut').textContent = `Risk Amount: $${riskAmt.toFixed(2)} · Approx Lot/Unit factor: ${(riskAmt / sl).toFixed(2)}`;
+    };
 
-    const LIVE_SIGNALS = [
-      { asset: "XAUUSD", tf: "H1", side: "BUY", entry: "2645.50", sl: "2635.50", tp: "2668.50", rr: "1:2.3", status: "Active", rationale: "H1 EMA20/50 bullish cross, RSI 61.5 holding above mid-line, breakout above prior resistance." },
-      { asset: "BTCUSD", tf: "H4", side: "BUY", entry: "98100", sl: "96400", tp: "101800", rr: "1:2.2", status: "Active", rationale: "Higher-low structure confirmed on H4 with expanding MACD histogram and healthy ATR." },
-      { asset: "NAS100", tf: "M15", side: "SELL", entry: "21340", sl: "21420", tp: "21160", rr: "1:2.3", status: "Active", rationale: "Upper Bollinger Band rejection with bearish RSI divergence on M15." },
-      { asset: "OIL", tf: "D1", side: "BUY", entry: "71.50", sl: "69.80", tp: "75.20", rr: "1:2.2", status: "Watching", rationale: "Holding daily demand zone with improving momentum; waiting for H1 candle close." }
-    ];
+    document.getElementById('saveSettingsBtn').onclick = () => {
+      applyTheme(document.getElementById('themeSelect').value);
+      state.apiBase = document.getElementById('apiUrlInput').value.trim() || DEFAULT_API;
+      localStorage.setItem('aster_api', state.apiBase);
+      document.getElementById('settingsMsg').textContent = 'Saved.';
+      checkHealth();
+    };
 
-    const HISTORY_TRADES = [
-      { date: "2026-12-18", asset: "XAUUSD", tf: "H1", side: "BUY", entry: "2620.00", sltp: "2610 / 2642", result: "TP Hit", r: "+2.2R", win: true },
-      { date: "2026-12-17", asset: "BTCUSD", tf: "H4", side: "BUY", entry: "95800", sltp: "94500 / 98500", result: "TP Hit", r: "+2.1R", win: true },
-      { date: "2026-12-16", asset: "EURUSD", tf: "M15", side: "SELL", entry: "1.0555", sltp: "1.0575 / 1.0510", result: "SL Hit", r: "-1.0R", win: false },
-      { date: "2026-12-15", asset: "NAS100", tf: "H1", side: "BUY", entry: "21120", sltp: "21040 / 21280", result: "TP Hit", r: "+2.0R", win: true },
-      { date: "2026-12-14", asset: "OIL", tf: "H4", side: "SELL", entry: "72.40", sltp: "73.20 / 70.80", result: "SL Hit", r: "-1.0R", win: false }
-    ];
+    document.getElementById('refreshSignalsBtn').onclick = loadSignals;
+    document.getElementById('refreshUsersBtn').onclick = loadUsers;
 
-    let currentLang = localStorage.getItem(STORAGE_KEYS.LANG) || "km";
-    let themeMode = localStorage.getItem(STORAGE_KEYS.THEME) || "auto";
+    const langEl = document.getElementById('langSelect');
+    langEl.value = state.lang;
+    langEl.onchange = () => {
+      state.lang = langEl.value;
+      localStorage.setItem('aster_lang', state.lang);
+      document.documentElement.lang = state.lang;
+    };
 
-    function loadUsers() {
-      const raw = localStorage.getItem(STORAGE_KEYS.USERS);
-      if (raw) return JSON.parse(raw);
-      const seeded = [
-        { name: "Aster Admin", email: "admin@astersignal.io", password: "demo-admin-pass", role: "admin", status: "Active", expires: "2027-12-31", staging: false },
-        { name: "Staging QA Bot", email: "staging-hidden@astersignal.io", password: "demo-stage-pass", role: "user", status: "Staging", expires: "2099-01-01", staging: true }
-      ];
-      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(seeded));
-      return seeded;
-    }
-
-    function saveUsers(users) {
-      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
-    }
-
-    function getSession() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION)); }
-      catch { return null; }
-    }
-
-    function t(key) {
-      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
-    }
-
-    /* =====================================================================
-       NAVIGATION & DRAWER
-       ===================================================================== */
-    function toggleDrawer(open) {
-      document.getElementById("right-drawer").classList.toggle("open", open);
-      document.getElementById("drawer-backdrop").classList.toggle("open", open);
-    }
-
-    function navigate(page) {
-      document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
-      const target = document.getElementById("page-" + page);
-      if (target) target.classList.add("active");
-      document.querySelectorAll(".nav-item").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.page === page);
-      });
-      toggleDrawer(false);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (page === "admin") renderAdminUsers(false);
-    }
-
-    /* =====================================================================
-       LANGUAGE & THEME
-       ===================================================================== */
-    function setLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem(STORAGE_KEYS.LANG, lang);
-      document.documentElement.lang = lang;
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        el.textContent = t(el.dataset.i18n);
-      });
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
-      renderHistory();
-      showToast("Language updated");
-    }
-
-    function applyTheme() {
-      let resolved = themeMode;
-      if (themeMode === "auto") {
-        resolved = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      }
-      document.documentElement.setAttribute("data-theme", resolved);
-      document.querySelectorAll(".theme-opt").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.themeChoice === themeMode);
-      });
-    }
-
-    function setThemeMode(mode) {
-      themeMode = mode;
-      localStorage.setItem(STORAGE_KEYS.THEME, mode);
-      applyTheme();
-      showToast("Theme: " + mode.toUpperCase());
-    }
-
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-      if (themeMode === "auto") applyTheme();
-    });
-
-    /* =====================================================================
-       AUTH & PASSWORD TOGGLE
-       ===================================================================== */
-    function initPwdToggles() {
-      document.querySelectorAll(".pwd-toggle").forEach(btn => {
-        btn.innerHTML = EYE_OPEN;
-      });
-    }
-
-    function togglePwd(inputId, btn) {
-      const inp = document.getElementById(inputId);
-      const isPwd = inp.type === "password";
-      inp.type = isPwd ? "text" : "password";
-      btn.innerHTML = isPwd ? EYE_OFF : EYE_OPEN;
-    }
-
-    function switchAuthTab(tab) {
-      ["signin", "signup", "forgot"].forEach(k => {
-        document.getElementById("tab-" + k).classList.toggle("active", k === tab);
-        document.getElementById("form-" + k).classList.toggle("hidden", k !== tab);
-      });
-    }
-
-    function switchOwnerTab(tab) {
-      ["create", "forgot"].forEach(k => {
-        document.getElementById("otab-" + k).classList.toggle("active", k === tab);
-        document.getElementById("form-owner-" + k).classList.toggle("hidden", k !== tab);
-      });
-    }
-
-    function addDaysISO(days) {
-      const d = new Date();
-      d.setDate(d.getDate() + days);
-      return d.toISOString().split("T")[0];
-    }
-
-    function handleSignIn(e) {
-      e.preventDefault();
-      const email = document.getElementById("signin-email").value.trim().toLowerCase();
-      const password = document.getElementById("signin-password").value;
-      const users = loadUsers();
-      const found = users.find(u => u.email.toLowerCase() === email && u.password === password);
-      if (!found) {
-        showToast("Invalid email or password");
-        return;
-      }
-      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({
-        name: found.name, email: found.email, role: found.role, expires: found.expires
-      }));
-      updateSessionUI();
-      showToast("Welcome back, " + found.name);
-      navigate(found.role === "owner" || found.role === "admin" ? "admin" : "dashboard");
-    }
-
-    function handleSignUp(e) {
-      e.preventDefault();
-      const name = document.getElementById("signup-name").value.trim();
-      const email = document.getElementById("signup-email").value.trim().toLowerCase();
-      const password = document.getElementById("signup-password").value;
-      const users = loadUsers();
-      if (users.some(u => u.email.toLowerCase() === email)) {
-        showToast("Email already registered");
-        return;
-      }
-      const newUser = { name, email, password, role: "user", status: "Trial", expires: addDaysISO(7), staging: false };
-      users.push(newUser);
-      saveUsers(users);
-      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({
-        name, email, role: "user", expires: newUser.expires
-      }));
-      updateSessionUI();
-      showToast("Free trial account created");
-      navigate("dashboard");
-    }
-
-    function handleCreateOwner(e) {
-      e.preventDefault();
-      const name = document.getElementById("owner-name").value.trim();
-      const email = document.getElementById("owner-email").value.trim().toLowerCase();
-      const password = document.getElementById("owner-password").value;
-      const users = loadUsers();
-      if (users.some(u => u.email.toLowerCase() === email)) {
-        showToast("Email already registered");
-        return;
-      }
-      const owner = { name, email, password, role: "owner", status: "Active", expires: "2030-12-31", staging: false };
-      users.push(owner);
-      saveUsers(users);
-      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({
-        name, email, role: "owner", expires: owner.expires
-      }));
-      updateSessionUI();
-      showToast("Owner account created");
-      navigate("admin");
-    }
-
-    function handleForgot(e, inputId) {
-      e.preventDefault();
-      const email = document.getElementById(inputId).value.trim();
-      showToast("Password reset link sent to " + email);
-    }
-
-    function logout() {
-      localStorage.removeItem(STORAGE_KEYS.SESSION);
-      updateSessionUI();
-      showToast("Signed out");
-      navigate("landing");
-    }
-
-    function updateSessionUI() {
-      const s = getSession();
-      const info = document.getElementById("drawer-user-info");
-      const logoutBtn = document.getElementById("drawer-logout-btn");
-      document.getElementById("settings-acct-name").textContent = s ? s.name : "Guest";
-      document.getElementById("settings-acct-exp").textContent = s ? ("Expires: " + s.expires) : "Not signed in";
-      document.getElementById("settings-acct-role").textContent = s ? s.role.toUpperCase() : "GUEST";
-      if (s) {
-        info.textContent = s.name + " (" + s.role.toUpperCase() + ")";
-        logoutBtn.classList.remove("hidden");
-      } else {
-        info.textContent = "Guest Mode";
-        logoutBtn.classList.add("hidden");
+    async function checkHealth() {
+      const badge = document.getElementById('apiStatus');
+      try {
+        await api('/api/health');
+        badge.textContent = 'Worker API: Online';
+      } catch {
+        badge.textContent = 'Preview Mode';
       }
     }
 
-    /* =====================================================================
-       RENDERERS
-       ===================================================================== */
-    function renderTickers() {
-      document.getElementById("ticker-strip").innerHTML = TICKERS.map(tk => `
-        <div class="glass ticker-item">
-          <div>
-            <div style="font-weight:800;font-size:0.84rem;">${tk.sym}</div>
-            <div class="text-muted" style="font-size:0.76rem;">${tk.price}</div>
-          </div>
-          <span class="pill ${tk.up ? "pill-buy" : "pill-sell"}">${tk.chg}</span>
-        </div>
-      `).join("");
-    }
-
-    function renderSignals() {
-      const asset = document.getElementById("filter-asset").value;
-      const tf = document.getElementById("filter-tf").value;
-      const filtered = LIVE_SIGNALS.filter(s =>
-        (asset === "ALL" || s.asset === asset) &&
-        (tf === "ALL" || s.tf === tf)
-      );
-      document.getElementById("kpi-live-count").textContent = LIVE_SIGNALS.length;
-      document.getElementById("signals-grid").innerHTML = filtered.map(s => `
-        <div class="glass card-pad">
-          <div class="flex-row justify-between">
-            <div class="flex-row">
-              <strong style="font-size:1.05rem;">${s.asset}</strong>
-              <span class="pill pill-info">${s.tf}</span>
-            </div>
-            <span class="pill ${s.side === "BUY" ? "pill-buy" : "pill-sell"}">${s.side}</span>
-          </div>
-          <div class="signal-levels">
-            <div class="level-box"><span>Entry</span><strong>${s.entry}</strong></div>
-            <div class="level-box"><span>SL</span><strong>${s.sl}</strong></div>
-            <div class="level-box"><span>TP</span><strong>${s.tp}</strong></div>
-            <div class="level-box"><span>R:R</span><strong>${s.rr}</strong></div>
-          </div>
-          <p class="text-muted" style="font-size:0.8rem;margin-bottom:12px;">${s.rationale}</p>
-          <div class="flex-row justify-between">
-            <span class="pill pill-warn">${s.status}</span>
-            <button class="btn btn-glass btn-sm" onclick="showToast('Telegram preview sent for ${s.asset}')">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              Telegram Alert
-            </button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function renderHistory() {
-      const wins = HISTORY_TRADES.filter(x => x.win).length;
-      const pct = Math.round((wins / HISTORY_TRADES.length) * 100);
-      document.getElementById("kpi-winrate").textContent = pct + "%";
-      document.getElementById("history-winrate-badge").textContent = "Actual Win Rate: " + pct + "% (" + wins + "/" + HISTORY_TRADES.length + ")";
-      document.getElementById("history-tbody").innerHTML = HISTORY_TRADES.map(tr => `
-        <tr>
-          <td>${tr.date}</td>
-          <td><strong>${tr.asset}</strong></td>
-          <td>${tr.tf}</td>
-          <td><span class="pill ${tr.side === "BUY" ? "pill-buy" : "pill-sell"}">${tr.side}</span></td>
-          <td>${tr.entry}</td>
-          <td>${tr.sltp}</td>
-          <td><span class="pill ${tr.win ? "pill-buy" : "pill-sell"}">${tr.result}</span></td>
-          <td><strong>${tr.r}</strong></td>
-        </tr>
-      `).join("");
-    }
-
-    function calculateRisk() {
-      const bal = parseFloat(document.getElementById("calc-balance").value) || 0;
-      const riskPct = parseFloat(document.getElementById("calc-risk").value) || 0;
-      const entry = parseFloat(document.getElementById("calc-entry").value) || 0;
-      const sl = parseFloat(document.getElementById("calc-sl").value) || 0;
-      const tp = parseFloat(document.getElementById("calc-tp").value) || 0;
-      const riskUsd = bal * (riskPct / 100);
-      const slDist = Math.abs(entry - sl);
-      const tpDist = Math.abs(tp - entry);
-      const rr = slDist > 0 ? tpDist / slDist : 0;
-      const rewardUsd = riskUsd * rr;
-      const lots = slDist > 0 ? riskUsd / (slDist * 100) : 0;
-
-      document.getElementById("res-risk-usd").textContent = "$" + riskUsd.toFixed(2);
-      document.getElementById("res-reward-usd").textContent = "$" + rewardUsd.toFixed(2);
-      document.getElementById("res-lots").textContent = lots.toFixed(2);
-      document.getElementById("res-rr").textContent = "1 : " + rr.toFixed(2);
-    }
-
-    function renderAdminUsers(notify) {
-      const visibleUsers = loadUsers().filter(u => !u.staging);
-      document.getElementById("admin-users-tbody").innerHTML = visibleUsers.map(u => `
-        <tr>
-          <td><strong>${u.name}</strong></td>
-          <td>${u.email}</td>
-          <td><span class="pill ${u.role === "owner" || u.role === "admin" ? "pill-info" : "pill-warn"}">${u.role.toUpperCase()}</span></td>
-          <td><span class="pill pill-buy">${u.status}</span></td>
-          <td>${u.expires}</td>
-        </tr>
-      `).join("");
-      if (notify) showToast("Admin roster refreshed");
-    }
-
-    function showToast(msg) {
-      const wrap = document.getElementById("toast-container");
-      const el = document.createElement("div");
-      el.className = "toast";
-      el.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>${msg}</span>`;
-      wrap.appendChild(el);
-      setTimeout(() => el.remove(), 2600);
-    }
-
-    /* =====================================================================
-       BOOT
-       ===================================================================== */
-    window.addEventListener("DOMContentLoaded", () => {
-      initPwdToggles();
-      applyTheme();
-      setLanguage(currentLang);
-      updateSessionUI();
-      renderTickers();
-      renderSignals();
-      renderHistory();
-      calculateRisk();
-      renderAdminUsers(false);
-      navigate("landing");
-
-      setTimeout(() => {
-        document.getElementById("splash-screen").classList.add("hidden");
-      }, 650);
-    });
+    document.getElementById('apiUrlInput').value = state.apiBase;
+    applyTheme(state.theme);
+    checkHealth();
+    updateDashboard();
+    setTimeout(() => document.getElementById('splash').classList.add('hide'), 450);
   </script>
 </body>
 </html>
